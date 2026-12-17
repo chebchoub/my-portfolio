@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio Ines Ghrairi</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap">
+<style>
+body { margin: 0; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+/* Concept: un fil de publications. Hero typographique, puis des cartes projet façon posts avec pastilles de plateforme, puis parcours et outils. */
+:root {
+  --bg: #F3F6F4;
+  --surface: #FFFFFF;
+  --fg: #14201C;
+  --muted: #55645E;
+  --line: #D9E2DD;
+  --accent: #D6336C;
+  --accent-ink: #FFFFFF;
+  --green: #1D6B57;
+  --green-soft: #DCEBE5;
+  --font-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1613; --surface: #16211D; --fg: #E8F0EC; --muted: #9FB0A9; --line: #263631;
+    --accent: #FF6B9A; --accent-ink: #1A0A11; --green: #6FD1B4; --green-soft: #1B3029;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1613; --surface: #16211D; --fg: #E8F0EC; --muted: #9FB0A9; --line: #263631;
+  --accent: #FF6B9A; --accent-ink: #1A0A11; --green: #6FD1B4; --green-soft: #1B3029;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.08; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.label { font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+
+/* Hero */
+.hero { margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 40px); padding-bottom: 56px; border-bottom: 1px solid var(--line); }
+.hero .wrap { display: grid; gap: 28px; }
+.hero h1 { font-size: clamp(2.8rem, 9vw, 6.4rem); font-weight: 800; letter-spacing: -.03em; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.role { font-size: clamp(1.05rem, 2.4vw, 1.35rem); max-width: 34ch; color: var(--muted); }
+.role strong { color: var(--fg); font-weight: 500; }
+.pitch { max-width: 62ch; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 999px; font-weight: 700; font-size: 15px; text-decoration: none; border: 2px solid var(--fg); background: transparent; color: var(--fg); cursor: pointer; font-family: inherit; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn:hover { transform: translateY(-1px); }
+.langs { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-family: var(--font-mono); font-size: 12.5px; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); }
+.chip.g { background: var(--green-soft); border-color: transparent; color: var(--green); font-weight: 500; }
+
+/* Chiffres */
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0; border-bottom: 1px solid var(--line); }
+.fact { padding: 24px 20px 24px 0; }
+.fact b { display: block; font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; line-height: 1; color: var(--green); font-variant-numeric: tabular-nums; }
+.fact span { display: block; margin-top: 8px; color: var(--muted); font-size: 14px; max-width: 22ch; }
+
+section { padding-block: 64px; }
+.head { display: grid; gap: 10px; margin-bottom: 32px; }
+.head h2 { font-size: clamp(1.9rem, 4.5vw, 3rem); font-weight: 700; letter-spacing: -.02em; }
+
+/* Projets */
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 18px; }
+.post { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.post.feature { grid-column: 1 / -1; border-color: var(--accent); }
+.post header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.post h3 { font-size: 1.45rem; font-weight: 700; }
+.post .when { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); }
+.post .role-line { font-weight: 500; color: var(--green); font-size: 15px; }
+.post ul { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; }
+.post li::marker { color: var(--accent); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn.small { padding: 8px 14px; font-size: 14px; border-width: 1.5px; }
+
+/* Parcours */
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 40px; }
+.timeline { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.timeline li { padding: 18px 0; border-top: 1px solid var(--line); display: grid; gap: 4px; }
+.timeline li:last-child { border-bottom: 1px solid var(--line); }
+.timeline h3 { font-size: 1.15rem; font-weight: 700; }
+.timeline .when { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); }
+.timeline p { color: var(--muted); font-size: 15px; }
+.subhead { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; margin-bottom: 14px; }
+.toolbox { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 34px; }
+
+/* Contact */
+.contact { background: var(--green); color: #F3FAF6; }
+:root[data-theme="dark"] .contact, :root:not([data-theme="light"]) .contact { }
+.contact .wrap { display: grid; gap: 22px; }
+.contact h2 { font-size: clamp(2rem, 6vw, 3.8rem); font-weight: 800; letter-spacing: -.025em; }
+.contact .label { color: #BFE0D3; }
+.coords { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.coords .btn { border-color: #F3FAF6; color: #F3FAF6; }
+.coords .btn.light { background: #F3FAF6; color: #12302A; }
+.coords .btn.light { border-color: #F3FAF6; }
+.addr { font-family: var(--font-mono); font-size: 15px; user-select: all; }
+footer { padding-block: 24px; color: var(--muted); font-size: 13px; }
+@media (prefers-reduced-motion: no-preference) { .btn { transition: transform .15s ease; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <p class="label">Portfolio · Tunis, Tunisie</p>
+      <h1>Ines<br><em>Ghrairi</em></h1>
+      <p class="role"><strong>Marketing digital, création de contenu</strong> et entrepreneuriat. Étudiante en Master Distribution, Négociation et Commerce Digital.</p>
+      <p class="pitch">Major de promotion du Master Commerce Digital de l'ESC Tunis, je gère des réseaux sociaux, je crée des contenus et j'ai lancé mon propre projet. Je cherche une entreprise dynamique où mettre à profit ma créativité et mon esprit d'initiative, tout en continuant à apprendre.</p>
+      <div class="cta">
+        <a class="btn primary" href="#projets">Voir mes projets</a>
+        <a class="btn" href="#contact">Me contacter</a>
+      </div>
+      <div class="langs" aria-label="Langues">
+        <span class="chip g">Arabe</span><span class="chip g">Français</span><span class="chip g">Anglais</span><span class="chip g">Espagnol</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="facts">
+      <div class="fact"><b>7</b><span>expériences en marketing, contenu et relation client</span></div>
+      <div class="fact"><b>4</b><span>comptes de réseaux sociaux gérés pour House Nutrition</span></div>
+      <div class="fact"><b>15/20</b><span>de moyenne en Master, bourse d'excellence</span></div>
+      <div class="fact"><b>1er</b><span>Major de promotion, ESC Tunis</span></div>
+    </div>
+  </div>
+
+  <section id="projets">
+    <div class="wrap">
+      <div class="head">
+        <p class="label">Projets et missions</p>
+        <h2>Ce que j'ai lancé, géré et créé</h2>
+      </div>
+      <div class="grid">
+        <article class="post feature">
+          <header><h3>Près de moi</h3><span class="when">Fév. 2026 – aujourd'hui</span></header>
+          <p class="role-line">Fondatrice · Tunis</p>
+          <ul>
+            <li>Conception et lancement d'un projet entrepreneurial, de l'idée initiale à la mise en œuvre.</li>
+            <li>Gestion de la communication digitale et création de contenus pour promouvoir l'activité.</li>
+            <li>Gestion opérationnelle, du suivi des demandes clients à la coordination des ventes.</li>
+          </ul>
+          <div class="links"><a class="btn small primary" href="https://www.instagram.com/presdemoi.official" target="_blank" rel="noopener">Voir le compte Instagram</a></div>
+          <div class="tags"><span class="chip">Entrepreneuriat</span><span class="chip">Communication digitale</span><span class="chip">Opérations</span></div>
+        </article>
+
+        <article class="post">
+          <header><h3>House Nutrition</h3><span class="when">Mai – Nov. 2025</span></header>
+          <p class="role-line">Social media manager et créatrice de contenu</p>
+          <ul>
+            <li>Gestion de 4 comptes : Instagram, Facebook, TikTok et YouTube.</li>
+            <li>Création de visuels et de vidéos courtes avec Canva et CapCut.</li>
+            <li>Analyse des statistiques dans Meta Business Suite et ajustement de la stratégie de contenu.</li>
+            <li>Participation à l'organisation de shootings photo et d'événements.</li>
+          </ul>
+          <div class="links">
+            <a class="btn small primary" href="https://drive.google.com/drive/folders/1A7uY5mQ589Fp2YHkeFiWxPqs4JSxdQFW?usp=drive_link" target="_blank" rel="noopener">Voir mes vidéos et stories</a>
+            <a class="btn small" href="https://www.instagram.com/housenutrition.tn" target="_blank" rel="noopener">Compte Instagram</a>
+          </div>
+          <div class="tags"><span class="chip">Instagram</span><span class="chip">Facebook</span><span class="chip">TikTok</span><span class="chip">YouTube</span></div>
+        </article>
+
+        <article class="post">
+          <header><h3>PFE : l'IA dans l'apprentissage en ligne</h3><span class="when">Fév. – Mai 2025</span></header>
+          <p class="role-line">Stagiaire PFE · Communication Academy Community</p>
+          <ul>
+            <li>Conception d'une application qui personnalise les parcours pour améliorer l'engagement et la rétention des apprenants.</li>
+            <li>Benchmark de la concurrence et étude de marché, réalisés en équipe.</li>
+            <li>Élaboration d'un calendrier éditorial.</li>
+          </ul>
+          <div class="tags"><span class="chip">Intelligence artificielle</span><span class="chip">Étude de marché</span><span class="chip">Calendrier éditorial</span></div>
+        </article>
+
+        <article class="post">
+          <header><h3>Branding d'une marque de miel</h3><span class="when">Janv. – Fév. 2024</span></header>
+          <p class="role-line">Stagiaire branding et identité visuelle · Box Community</p>
+          <ul>
+            <li>Travail d'équipe sur l'identité de la marque : logo, charte graphique, palette de couleurs et typographies.</li>
+          </ul>
+          <div class="tags"><span class="chip">Logo</span><span class="chip">Charte graphique</span><span class="chip">Identité visuelle</span></div>
+        </article>
+
+        <article class="post">
+          <header><h3>GenZ Creative Agency</h3><span class="when">Juil. – Oct. 2023</span></header>
+          <p class="role-line">Créatrice de contenu</p>
+          <ul>
+            <li>Idées de contenu et copywriting pour des marques de l'alimentation, de la beauté, du vêtement et des services à domicile.</li>
+            <li>Vidéos pour Instagram et TikTok avec CapCut et InShot.</li>
+          </ul>
+          <div class="tags"><span class="chip">Copywriting</span><span class="chip">Vidéo courte</span></div>
+        </article>
+
+        <article class="post">
+          <header><h3>Consord</h3><span class="when">Juin – Juil. 2024</span></header>
+          <p class="role-line">Stagiaire en communication digitale</p>
+          <ul>
+            <li>Propositions d'idées de publications.</li>
+            <li>Création de visuels et de vidéos avec CapCut et Photoshop.</li>
+            <li>Participation à l'organisation d'événements.</li>
+          </ul>
+          <div class="tags"><span class="chip">Photoshop</span><span class="chip">CapCut</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="parcours" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <p class="label">Parcours</p>
+        <h2>Formation, outils et engagements</h2>
+      </div>
+      <div class="cols">
+        <div>
+          <h3 class="subhead">Formation</h3>
+          <ul class="timeline">
+            <li><span class="when">2025 – 2027</span><h3>Master Distribution, Négociation et Commerce Digital</h3><p>ESC Tunis · Major de promotion, moyenne 15/20, bourse d'excellence</p></li>
+            <li><span class="when">2022 – 2025</span><h3>Licence Commerce et Distribution, spécialité Marketing Digital</h3><p>ISET Radès, Tunis · Mention Bien</p></li>
+            <li><span class="when">2025</span><h3>Programme « Steer Your Career »</h3><p>Certificat INJAZ Tunisie, cours à l'ESCT · communication orale et écrite, leadership, gestion du temps, résolution de problèmes</p></li>
+            <li><span class="when">2022</span><h3>Baccalauréat Sciences</h3><p>Lycée Khaznadar, Tunis · Mention Assez bien</p></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="subhead">Outils</h3>
+          <div class="toolbox">
+            <span class="chip g">Canva</span><span class="chip g">CapCut</span><span class="chip g">InShot</span><span class="chip g">Photoshop</span><span class="chip g">Meta Business Suite</span><span class="chip g">Google Analytics</span><span class="chip g">Word</span><span class="chip g">PowerPoint</span><span class="chip g">Excel</span><span class="chip g">ChatGPT</span><span class="chip g">Claude</span><span class="chip g">Nano Banana</span>
+          </div>
+          <h3 class="subhead">Vie associative et événements</h3>
+          <ul class="timeline">
+            <li><span class="when">Août 2024</span><h3>Polygon.ai Summer Camp</h3><p>Membre de l'OC Team et participante « Changemaker » · organisation d'un camp d'entrepreneuriat et d'innovation, 2 certificats</p></li>
+            <li><span class="when">Sept. 2023 – Sept. 2024</span><h3>Enactus ISET Radès</h3><p>Comité événementiel · planification et logistique d'événements étudiants</p></li>
+            <li><span class="when">Fév. – Juil. 2023</span><h3>AIESEC El Manar</h3><p>Département Outgoing Global Volunteer · accompagnement des étudiants vers le volontariat à l'international</p></li>
+            <li><span class="when">2020 – 2022</span><h3>Khaznadar Youth Club</h3><p>Secrétaire générale du comité des anciens · organisation d'événements, procès-verbaux et archivage</p></li>
+            <li><span class="when">Janv. – Fév. 2023</span><h3>STB Banque</h3><p>Stage en relation clientèle · accueil, orientation des clients, chèques et virements</p></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <p class="label">Contact</p>
+      <h2>Travaillons ensemble</h2>
+      <p>Centres d'intérêt : création de contenu et réseaux sociaux, lecture, sport, musique.</p>
+      <div class="coords">
+        <span class="addr" id="mail">inesghrairi03@gmail.com</span>
+        <button class="btn light" id="copy" type="button">Copier l'e-mail</button>
+        <span class="addr">+216 29 605 177</span>
+      </div>
+    </div>
+  </section>
+  <footer><div class="wrap">Ines Ghrairi · Tunis, Tunisie</div></footer>
+</main>
+
+<script>
+(function () {
+  var b = document.getElementById('copy');
+  var m = document.getElementById('mail');
+  b.addEventListener('click', function () {
+    function done() { b.textContent = 'E-mail copié'; setTimeout(function () { b.textContent = "Copier l'e-mail"; }, 2000); }
+    function fallback() {
+      try {
+        var r = document.createRange(); r.selectNodeContents(m);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      } catch (e) {}
+    }
+    try {
+      navigator.clipboard.writeText('inesghrairi03@gmail.com').then(done, fallback);
+    } catch (e) { fallback(); }
+  });
+})();
+</script>
+</body>
+</html>
